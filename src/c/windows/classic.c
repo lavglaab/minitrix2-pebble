@@ -138,7 +138,12 @@ static GFont prv_select_font_for_size(Layer *layer) {
 
 static void update_proc_classic_bg(Layer *layer, GContext *ctx) {
     LOG_IF_ENABLED(DEBUG_LOG_LIFECYCLE, APP_LOG_LEVEL_INFO, "update_proc_classic_bg");
-    GRect bounds = layer_get_unobstructed_bounds(layer);
+
+#if PBL_ROUND
+    GRect bounds = layer_get_bounds(layer); // don't adjust for timeline peek on circular screens
+#else
+    GRect bounds = layer_get_unobstructed_bounds(layer); // do adjust for timeline peek on rectangular screens
+#endif //PBL_ROUND
 
     // make sure pdcs are loaded
     prv_init_pdc_images();
